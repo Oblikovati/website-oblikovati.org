@@ -81,6 +81,20 @@ spec:
     - host: oblikovati.org
       http:
         paths:
+          - path: /releases/nightly
+            pathType: Prefix
+            backend:
+              service:
+                name: distribution-nightly
+                port:
+                  name: http
+          - path: /releases/stable
+            pathType: Prefix
+            backend:
+              service:
+                name: distribution-stable
+                port:
+                  name: http
           - path: /
             pathType: Prefix
             backend:
@@ -91,6 +105,20 @@ spec:
     - host: www.oblikovati.org
       http:
         paths:
+          - path: /releases/nightly
+            pathType: Prefix
+            backend:
+              service:
+                name: distribution-nightly
+                port:
+                  name: http
+          - path: /releases/stable
+            pathType: Prefix
+            backend:
+              service:
+                name: distribution-stable
+                port:
+                  name: http
           - path: /
             pathType: Prefix
             backend:

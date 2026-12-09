@@ -1,7 +1,12 @@
-import { ArrowRight, Github } from 'lucide-react'
-import { REPO_APP, REPO_API } from '../data/site.js'
+import { Download, Github } from 'lucide-react'
+import { REPO_APP } from '../data/site.js'
+import { handleSpaLinkClick } from '../route.js'
 
-const PLATFORMS = ['Linux', 'macOS', 'Windows']
+const PLATFORMS = [
+  { name: 'Linux', href: '/download?os=linux' },
+  { name: 'macOS', href: '/download?os=macos' },
+  { name: 'Windows', href: '/download?os=windows' },
+]
 
 export default function Hero() {
   return (
@@ -33,23 +38,33 @@ export default function Hero() {
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <a href={REPO_APP} target="_blank" rel="noreferrer" className="btn-primary">
-              Get Started
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            <a
+              href="/download"
+              onClick={(e) => handleSpaLinkClick(e, '/download')}
+              className="btn-primary"
+            >
+              <Download className="h-4 w-4" aria-hidden="true" />
+              Download Oblikovati
             </a>
-            <a href={REPO_API} target="_blank" rel="noreferrer" className="btn-secondary">
+            <a href={REPO_APP} target="_blank" rel="noreferrer" className="btn-secondary">
               <Github className="h-4 w-4" aria-hidden="true" />
-              Explore API
+              View on GitHub
             </a>
           </div>
 
           <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-slatey-400">
-            <span className="font-medium text-slatey-300">Native platforms</span>
+            <span className="font-medium text-slatey-300">Native installers</span>
             <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
               {PLATFORMS.map((os) => (
-                <li key={os} className="flex items-center gap-2">
-                  <span className="h-1.5 w-1.5 rounded-full bg-signal-soft" aria-hidden="true" />
-                  {os}
+                <li key={os.name}>
+                  <a
+                    href={os.href}
+                    onClick={(e) => handleSpaLinkClick(e, os.href)}
+                    className="flex items-center gap-2 transition-colors hover:text-slatey-100"
+                  >
+                    <span className="h-1.5 w-1.5 rounded-full bg-signal-soft" aria-hidden="true" />
+                    {os.name}
+                  </a>
                 </li>
               ))}
             </ul>

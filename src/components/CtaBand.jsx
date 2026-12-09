@@ -1,6 +1,7 @@
-import { ArrowRight, Github } from 'lucide-react'
+import { Download, Github } from 'lucide-react'
 import Reveal from './Reveal.jsx'
-import { REPO_APP, REPO_API } from '../data/site.js'
+import { REPO_APP } from '../data/site.js'
+import { handleSpaLinkClick } from '../route.js'
 
 export default function CtaBand() {
   return (
@@ -16,18 +17,21 @@ export default function CtaBand() {
               Shape with precision. Own your tools.
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-slatey-300">
-              Open-source parametric mechanical CAD built for native desktop
-              workstations and open automation. Inspect the source code and
-              contribute on GitHub.
+              Install Oblikovati natively on Linux, macOS, or Windows, or
+              inspect the source code and contribute on GitHub.
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <a href={REPO_APP} target="_blank" rel="noreferrer" className="btn-primary">
+              <a
+                href="/download"
+                onClick={(e) => handleSpaLinkClick(e, '/download')}
+                className="btn-primary"
+              >
+                <Download className="h-4 w-4" aria-hidden="true" />
+                Download Oblikovati
+              </a>
+              <a href={REPO_APP} target="_blank" rel="noreferrer" className="btn-secondary">
                 <Github className="h-4 w-4" aria-hidden="true" />
                 View Source
-              </a>
-              <a href={REPO_API} target="_blank" rel="noreferrer" className="btn-secondary">
-                Explore API
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>
           </div>

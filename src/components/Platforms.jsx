@@ -1,46 +1,30 @@
+import { ArrowRight } from 'lucide-react'
 import SectionHeading from './SectionHeading.jsx'
 import Reveal from './Reveal.jsx'
-
-// Compact, recognizable OS marks drawn inline so we add no logo dependencies.
-function LinuxMark() {
-  return (
-    <svg viewBox="0 0 24 24" className="h-8 w-8" fill="currentColor" aria-hidden="true">
-      <path d="M12 2c-2 0-3 1.7-3 4 0 1.2.3 2 .3 3-.6.8-2 2.4-2.8 4.4-.7 1.7-1.6 3-2.2 3.6-.6.6-.4 1.4.3 1.6.5.2.4.8.8 1.2.5.5 1.4.3 2-.1.6.4 1.6.7 2.6.7s2-.3 2.6-.7c.6.4 1.5.6 2 .1.4-.4.3-1 .8-1.2.7-.2.9-1 .3-1.6-.6-.6-1.5-1.9-2.2-3.6-.8-2-2.2-3.6-2.8-4.4 0-1 .3-1.8.3-3 0-2.3-1-4-3-4zm-1.4 5.1c.4 0 .7.4.7.9s-.3.9-.7.9-.7-.4-.7-.9.3-.9.7-.9zm2.8 0c.4 0 .7.4.7.9s-.3.9-.7.9-.7-.4-.7-.9.3-.9.7-.9zM12 10.2c.7 0 1.6.5 1.6 1 0 .3-.7.7-1.6.7s-1.6-.4-1.6-.7c0-.5.9-1 1.6-1z" />
-    </svg>
-  )
-}
-
-function AppleMark() {
-  return (
-    <svg viewBox="0 0 24 24" className="h-8 w-8" fill="currentColor" aria-hidden="true">
-      <path d="M16.4 12.7c0-2.2 1.8-3.3 1.9-3.4-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.6.8-3.3.8s-1.7-.8-2.9-.8c-1.5 0-2.9.9-3.6 2.2-1.6 2.7-.4 6.8 1.1 9 .7 1.1 1.6 2.3 2.7 2.2 1.1 0 1.5-.7 2.8-.7s1.6.7 2.8.7c1.2 0 1.9-1.1 2.6-2.2.8-1.2 1.2-2.4 1.2-2.5 0 0-2.3-.9-2.3-3.6zM14.2 6.1c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.5.6-1 1.6-.9 2.6 1 .1 2-.5 2.5-1.2z" />
-    </svg>
-  )
-}
-
-function WindowsMark() {
-  return (
-    <svg viewBox="0 0 24 24" className="h-8 w-8" fill="currentColor" aria-hidden="true">
-      <path d="M3 5.4l7.6-1v7.2H3V5.4zm0 13.2l7.6 1v-7.1H3v6.1zM11.5 4.3L21 3v8.6h-9.5V4.3zm0 8.4H21V21l-9.5-1.3v-7z" />
-    </svg>
-  )
-}
+import { AppleMark, LinuxMark, WindowsMark } from './OsMarks.jsx'
+import { handleSpaLinkClick } from '../route.js'
 
 const PLATFORMS = [
   {
     name: 'Linux',
+    href: '/download?os=linux',
+    formats: 'APT (.deb) · DNF (.rpm) · AUR · AppImage',
     Mark: LinuxMark,
-    body: 'Native Linux binaries with hardware-accelerated rendering. No virtual machines or compatibility layers.',
+    body: 'Native Linux binaries with hardware-accelerated Vulkan rendering, signed APT/DNF repositories, and FreeDesktop CAD file thumbnails.',
   },
   {
     name: 'macOS',
+    href: '/download?os=macos',
+    formats: 'Universal .dmg · Homebrew Tap · .pkg',
     Mark: AppleMark,
-    body: 'Native macOS support with consistent parametric tools and identical file compatibility.',
+    body: 'Apple Developer ID notarized universal builds for Apple Silicon and Intel with Quick Look thumbnails and atomic self-upgrade.',
   },
   {
     name: 'Windows',
+    href: '/download?os=windows',
+    formats: 'x64 & ARM64 .msi · Portable .zip',
     Mark: WindowsMark,
-    body: 'Native Windows support so mixed-OS teams share one application, one file format, and one workflow.',
+    body: 'Native Windows x64 and ARM64 installers with per-user or machine-wide setup, Explorer CAD thumbnails, and verified self-upgrade.',
   },
 ]
 
@@ -51,7 +35,7 @@ export default function Platforms() {
         <SectionHeading
           eyebrow="Cross-platform"
           title="One CAD platform across desktop operating systems"
-          lede="Linux, macOS, and Windows are all native targets with feature parity and a shared file format."
+          lede="Linux, macOS, and Windows are all native targets with first-class installers, package repositories, and built-in self-upgrade."
         />
 
         <div className="mt-14 grid gap-5 md:grid-cols-3">
@@ -66,9 +50,20 @@ export default function Platforms() {
                   <h3 className="mt-4 text-lg font-semibold text-slatey-100">
                     {platform.name}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slatey-400">
+                  <p className="mt-1 font-mono text-2xs text-signal">
+                    {platform.formats}
+                  </p>
+                  <p className="mt-3 flex-1 text-sm leading-relaxed text-slatey-400">
                     {platform.body}
                   </p>
+                  <a
+                    href={platform.href}
+                    onClick={(e) => handleSpaLinkClick(e, platform.href)}
+                    className="mt-6 inline-flex items-center gap-1.5 font-mono text-xs font-medium text-slatey-200 transition-colors hover:text-signal-soft"
+                  >
+                    Install on {platform.name}
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
                 </article>
               </Reveal>
             )
